@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Find My Friend Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+      background: #111;
+      color: white;
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #00ff88;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎮 Find My Friend</h1>
+  <p>Click below to join the game</p>
+  <button onclick="getLocation()">Join Game</button>
+
+  <p id="output"></p>
+
+  <script>
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition);
+      } else {
+        document.getElementById("output").innerHTML = "Geolocation not supported.";
+      }
+    }
+
+    function showPosition(position) {
+      let lat = position.coords.latitude;
+      let lon = position.coords.longitude;
+
+      document.getElementById("output").innerHTML =
+        "You are in the game!<br>Latitude: " + lat +
+        "<br>Longitude: " + lon;
+
+      // OPTIONAL: send to server later
+      console.log("Lat:", lat, "Lon:", lon);
+    }
+  </script>
+
+</body>
+</html>
